@@ -1,108 +1,41 @@
-# react-cat
+<p align="center">
+  <img src="assets/banner.png" alt="Pet Calorie" width="100%">
+</p>
 
-**English** · [简体中文](README.zh.md)
+# Pet Calorie
 
-Mobile-first web app for pet calorie estimation and weight-loss planning. Supports cats and dogs: daily feeding grams from RER/MER and AAFCO macro reverse-calculation, plus fixed-rate (0.5–1%/week) diet plans and weight trend tracking.
+**English** · [简体中文](README.zh.md) · [Website](https://evilirving.github.io/pet-calorie/) · [Download](https://github.com/EvilIrving/pet-calorie/releases/latest)
 
-> **Disclaimer**: For home feeding estimates and weight logging only—not a substitute for veterinary care. For pets with BCS ≥ 7/9, existing conditions, young/gestating/lactating animals, or cases requiring strict calorie restriction, follow your veterinarian’s guidance.
+An offline-first feeding calculator and gentle weight-loss planner for cats and dogs on macOS, Windows, Linux, and the web.
 
-## Features
+> **Veterinary Care Notice**: Pet Calorie provides home feeding estimates and weight logging only and is not a substitute for veterinary diagnosis or care. For pets with a Body Condition Score of 7 to 9, existing medical conditions, kittens or puppies, pregnant or nursing pets, or strict calorie restriction, follow your veterinarian's guidance.
 
-| Module | Capabilities |
-|--------|----------------|
-| **Pet profile** | Species, name, weight, target weight, life stage, neuter status, activity; persisted in IndexedDB |
-| **Calorie calculator** | Dry / wet food; direct kcal/kg or label macro reverse-calc; daily grams; save as favorite foods |
-| **Diet plan** | Weekly goal card, overall progress, MER / calorie-deficit ranges; daily dry/wet grams; weight timeline & smooth line chart |
-| **Weight log** | Calendar date picker, dual-column wheel for weight; one entry per day (overwrite); edit / delete history |
+## What You Can Do
 
-Mobile-first UX: custom stepper / wheel pickers, segment controls, touch targets ≥ 44pt, light haptics on key actions. See [`docs/SPEC.md`](docs/SPEC.md) (Chinese) for full product spec.
+| Area | Details |
+|------|---------|
+| **Pet Profile** | Manage multiple cats and dogs in one place with current and target weight (`kg` or `lb`), life stage, neuter status, daily activity level, and 1–9 Body Condition Score (BCS) |
+| **Calorie Calculator** | Calculate daily grams for dry food, wet food, or a dry-and-wet mix; enter `kcal/kg` directly or calculate from food bag nutrition labels (protein, fat, ash, fiber, moisture); save favorite foods per pet |
+| **Diet Plan** | Follow a steady **0.5–1.0% per week** weight-loss plan with weekly target weight ranges, daily dry and wet gram portions, daily feeding check-ins, contextual reminders, and printable **A4 fridge charts** or Markdown summaries |
+| **Weight Log** | Log daily weigh-ins and view a smooth weight trend chart with weekly reference and target lines; re-logging the same day updates cleanly, and past entries stay editable or removable |
+| **Local and Private** | Switch between English and Simplified Chinese, `kg` and `lb`, and Light or Dark themes at any time; all records stay privately on your device with no account required |
 
-## Tech stack
+## Veterinary Formulas
 
-| Area | Choice |
-|------|--------|
-| Framework | React 19 + Vite 8 + TypeScript |
-| Package manager | pnpm |
-| Styling | Tailwind CSS v4 |
-| State | Zustand |
-| Persistence | Dexie.js (IndexedDB) |
-| Data fetching | TanStack Query v5 |
-| Charts | Recharts (`type="natural"` smooth curves) |
-| Icons | @fluentui/react-icons |
-| Quality | Biome (lint/format), Vitest (unit tests in `src/lib/`) |
+All daily calorie and weight-loss estimates follow published veterinary nutrition guidelines from PNA, AAHA, AAFCO, APOP, and WSAVA:
 
-Nutrition coefficients, life factors, and weight-loss rates must **not** be hard-coded in components—read from `src/config/nutrition.ts`. Business logic lives in `src/lib/` (e.g. `calculator.ts`, `feeding.ts`, `weightLog.ts`).
+- **Resting Energy Requirement (RER)**: `70 × weight (kg)^0.75` (cats and dogs)
+- **Maintenance Energy Requirement (MER)**: `RER × life stage factor × activity multiplier`
+  - Cat factors: kitten `2.0`, neutered adult `1.2`, intact adult `1.4`, senior `1.1`
+  - Dog factors: puppy `2.0`, neutered adult `1.6`, intact adult `1.8`, senior `1.4`
+  - Activity multipliers: low `1.0`, moderate `1.2`, high `1.4`
+- **Food Bag Label Reverse-Calculation (AAFCO)**: `NFE = max(0, 100 - protein - fat - ash - fiber - moisture)`, `kcal/100g = 3.5 × protein + 8.5 × fat + 3.5 × NFE`, `kcal/kg = kcal/100g × 10`
+- **Gentle Weight-Loss Rate**: Fixed `0.5–1.0%` of body weight per week (`7,700 kcal/kg` deficit conversion); Week 1 references starting weight, and Week 2 onward references the previous plan week's average weigh-in
 
-## Quick start
+## Download
 
-```bash
-pnpm install
-pnpm dev      # local dev (default http://localhost:5173)
-pnpm build    # tsc + production build
-pnpm preview  # preview dist/
-```
+Get the latest desktop packages for macOS, Windows, and Linux from [GitHub Releases](https://github.com/EvilIrving/pet-calorie/releases/latest), or visit the [Pet Calorie website](https://evilirving.github.io/pet-calorie/) for a full overview and privacy policy.
 
-## Scripts
+## Build from Source
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Vite dev server |
-| `pnpm build` | `tsc -b` typecheck + `vite build` |
-| `pnpm preview` | Preview `dist/` |
-| `pnpm test` | Run Vitest once |
-| `pnpm test:watch` | Vitest watch mode |
-| `pnpm lint` | Biome check |
-| `pnpm lint:fix` | Biome check with auto-fix |
-| `pnpm format` | Biome format |
-
-## Project layout
-
-```
-react-cat/
-├── docs/
-│   ├── SPEC.md              # Product, UX, calculation rules (source of truth)
-│   └── demo-stepper.html    # Stepper / wheel picker reference
-├── public/
-├── src/
-│   ├── config/              # Nutrition config (nutrition.ts)
-│   ├── db/                  # Dexie schema & DB access
-│   ├── stores/              # Zustand global state
-│   ├── lib/                 # Pure logic + Vitest tests
-│   ├── components/          # Reusable UI (Stepper, WheelPicker, …)
-│   └── pages/               # Page containers (CalcTab, DietTab, …)
-├── AGENTS.md                # Component & coding conventions
-└── CLAUDE.md                # Same as AGENTS.md (Claude)
-```
-
-## Calculation summary
-
-Full formulas, references, and product rules: [`docs/SPEC.md`](docs/SPEC.md).
-
-- **RER**: `70 × weightKg^0.75` (cats and dogs)
-- **MER**: `RER × life factor × activity` (maintenance; uses current weight for daily feeding)
-- **Macro reverse-calc**: AAFCO modified Atwater; `NFE = 100 - protein - fat - fiber - moisture - ash`
-- **Weight loss**: fixed 0.5–1%/week target weight band; calorie target = `MER - ((referenceWeight - weeklyTargetWeight) × 7700 / 7)`
-
-## Deployment
-
-Live app: **[https://evilirving.github.io/pet-calorie/](https://evilirving.github.io/pet-calorie/)**
-
-Pushes to `main` trigger the [GitHub Actions workflow](.github/workflows/deploy-pages.yml), which builds with `pnpm build` and publishes `dist` to GitHub Pages. In the repo **Settings → Pages**, set **Source** to **GitHub Actions** (one-time setup if not already enabled).
-
-## Contributing
-
-1. **Spec first**: Update `docs/SPEC.md` before code when changing UI, interaction, calculations, or data models.
-2. **Conventions**: Function components + hooks, strict TypeScript, Tailwind utilities, project `<Stepper>` / `<WheelPicker>` for numbers—see [`AGENTS.md`](AGENTS.md).
-3. **Verify** before submitting:
-
-```bash
-pnpm exec tsc -b
-pnpm lint
-pnpm test
-```
-
-## Related docs
-
-- [`docs/SPEC.md`](docs/SPEC.md) — Information architecture, UX, calculations, tech choices
-- [`AGENTS.md`](AGENTS.md) — Component guidelines and repo constraints
-- [`LICENSE`](LICENSE) — MIT License
+Developers looking for the project structure, build steps, CLI usage, and scientific references can read [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`docs/SPEC.md`](docs/SPEC.md). Released under the [MIT License](LICENSE).

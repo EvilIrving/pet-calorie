@@ -1,0 +1,38 @@
+# Pet Calorie (v2.0.0)
+
+> Native cross-platform pet calorie calculator and safe weight-loss planner (cats & dogs) built with Go 1.27.5, NSGo v0.7.0, nsgo-ui, and base/plot.
+
+## Summary
+- Module: `github.com/EvilIrving/pet-calorie` (Go 1.27.5)
+- Targets: `macos_arm64`, `macos_x64`, `windows_x64`, `linux_x64`, `web`
+- Storage: Atomic local JSON at `~/.pet-calorie/data.json` (in-memory fallback on WebAssembly)
+- Website: Bilingual static site in `website/` deployed to GitHub Pages via `.github/workflows/pages.yml`
+- Scope: Home feeding estimation and weight logging only; not a substitute for veterinary diagnosis or care.
+
+## Key Files
+- `main.go`: CLI dispatcher and `nsgo.Run(App)` entrypoint
+- `cli.go`: Headless CLI (`-summary`, `-calc`, `-export-md`, `-export-html`, `-data`)
+- `app.go`: Root NSGo component, `agent.Bridge`, MCP registration, toolbar, 4-tab layout, toast notifications
+- `state.go`: Signal-backed reactive state synchronized with `internal/store`
+- `tab_profile.go`: Multi-pet profile editor, BCS 1–9 slider & clinical guidance, `agent.Confirm` delete flow
+- `tab_calc.go`: Dry/wet/mixed daily gram calculator, AAFCO modified Atwater macro reverse-calculator, favorite foods
+- `tab_diet.go`: Fixed 0.5–1.0%/week diet plan, `pkg/progress` bar, today's feeding logger, contextual tips, Markdown/HTML export
+- `tab_weight.go`: `base/plot` smooth weight trend & target curve chart, 1/day weigh-in overwrite, edit/delete history
+- `internal/nutrition/`: Pure-Go veterinary formulas (RER, MER, AAFCO macros, BCS, diet schedule, tips, Markdown/HTML export) + unit tests
+- `internal/store/`: Thread-safe atomic local JSON persistence + unit tests
+- `internal/i18n/`: Bilingual EN / ZH UI dictionary
+- `website/`: Dependency-free bilingual static product website (`index.html`, `privacy.html`, `styles.css`, `assets/`)
+- `.github/workflows/`: CI (`ci.yml`), multi-target release (`release.yml`), and GitHub Pages deploy (`pages.yml`)
+- `AGENTS.md`: Build, verification, documentation map, and contributor rules (`CLAUDE.md` symlinks here)
+- `ARCHITECTURE.md`: Architectural overview, design invariants, and developer build/CLI guide
+- `docs/SPEC.md`: Product specification and veterinary formula references
+- `CHANGELOG.md`: Release history
+- `README.md` / `README.zh.md`: User-facing bilingual documentation
+
+## Commands
+- Run race tests: `GOWORK=off go test -race ./...`
+- Cross-target check: `GOWORK=off go tool nsgo check`
+- Headless UI & contract tests: `GOWORK=off go tool nsgo test ./...`
+- Build macOS app: `GOWORK=off go tool nsgo build -target macos_arm64 -skip-installers macos`
+- CLI calc: `GOWORK=off go run . -calc -species cat -weight 6 -ideal 5 -bcs 7 -protein 30 -fat 15 -ash 8 -fiber 4 -moisture 10`
+- CLI summary: `GOWORK=off go run . -summary`

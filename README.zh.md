@@ -1,108 +1,41 @@
-# react-cat
+<p align="center">
+  <img src="assets/banner.png" alt="Pet Calorie" width="100%">
+</p>
 
-[English](README.md) · **简体中文**
+# Pet Calorie（宠物热量与减重）
 
-面向移动端的宠物热量估算与减肥计划 Web 应用。支持猫 / 狗，依据 RER / MER 与 AAFCO 成分反算估算每日喂食克数，并提供固定速率（0.5–1%/周）的减重计划与体重趋势追踪。
+[English](README.md) · **简体中文** · [官网](https://evilirving.github.io/pet-calorie/) · [版本下载](https://github.com/EvilIrving/pet-calorie/releases/latest)
 
-> **免责声明**：本应用仅用于家庭喂食估算与体重记录，不能替代兽医诊疗。对 BCS ≥ 7/9、已有疾病、幼龄/妊娠/哺乳或需严格限热的宠物，请在兽医指导下调整方案。
+面向猫狗家庭喂养与稳妥减重的本地离线工具，支持 macOS、Windows、Linux 与网页，帮你算清每天该喂多少克并记录体重变化。
 
-## 功能概览
+> **家庭使用范围与兽医指导**：Pet Calorie 用于家庭日常喂食估算与体重记录，不能替代兽医诊断和治疗。如果宠物处于 BCS 7–9 分、已有基础疾病、幼龄、妊娠或哺乳期，或需要严格限热，由兽医制定并跟进方案。
 
-| 模块 | 能力 |
+## 主要功能
+
+| 模块 | 内容 |
 |------|------|
-| **宠物档案** | 物种、名字、体重、目标体重、年龄段、绝育状态、活动量；数据持久化至 IndexedDB |
-| **热量计算** | 干粮 / 湿粮切换；直填 kcal/kg 或按标签成分反算；输出每日可喂克数；可保存为常用猫粮 |
-| **减肥计划** | 周目标卡片、总进度、MER / 热量缺口区间；干湿粮每日克数；体重时间线与圆润曲线图 |
-| **体重记录** | 日历选日、双列滚轮录入体重；同日期覆盖；历史可编辑 / 删除 |
+| **宠物档案** | 在同一应用里管理多只猫狗，记录当前体重与目标体重（支持 `kg` / `lb` 换算）、生命阶段、绝育状态、日常活动量以及 1–9 分 BCS 体况评估 |
+| **热量计算** | 支持纯干粮、纯湿粮与干湿混合喂养；既可直接填写 `kcal/kg`，也能根据包装袋上的蛋白、脂肪、灰分、纤维与水分反算热量密度，并按每只宠物收藏常用猫粮/狗粮 |
+| **减重计划** | 按每周 **0.5–1.0%** 的稳妥减重节奏给出每日干湿粮建议克数、进度条与今日喂食记录，并可导出 **A4 打印版冰箱表** 或 Markdown 文档 |
+| **体重记录** | 用平滑体重趋势图对比实测体重、每周参考线与目标线；每天保留一条记录，同日重填自动更新，历史记录可随时修改或删除 |
+| **本地私密** | 内置中英双语、`kg` / `lb` 与浅色/深色主题切换，全部档案与记录只保存在你的设备上，无需账号 |
 
-交互按移动端优先设计：自定义步进器 / 滚轮选择器、Segment 切换、触控目标 ≥ 44pt、关键操作轻震动反馈。详见 [`docs/SPEC.md`](docs/SPEC.md)。
+## 计算口径
 
-## 技术栈
+所有每日热量与减重估算采用 PNA、AAHA、AAFCO、APOP 与 WSAVA 公开营养公式：
 
-| 用途 | 选型 |
-|------|------|
-| 框架 | React 19 + Vite 8 + TypeScript |
-| 包管理 | pnpm |
-| 样式 | Tailwind CSS v4 |
-| 状态 | Zustand |
-| 持久化 | Dexie.js（IndexedDB） |
-| 数据请求 | TanStack Query v5 |
-| 图表 | Recharts（`type="natural"` 平滑曲线） |
-| 图标 | @fluentui/react-icons |
-| 质量 | Biome（lint/format）、Vitest（`src/lib/` 单元测试） |
+- **静息能量 RER**：`70 × 体重(kg)^0.75`（猫狗通用）
+- **维持能量 MER**：`RER × 生命阶段系数 × 活动系数`
+  - 猫：幼猫 `2.0`、成年已绝育 `1.2`、成年未绝育 `1.4`、老年 `1.1`
+  - 狗：幼犬 `2.0`、成年已绝育 `1.6`、成年未绝育 `1.8`、老年 `1.4`
+  - 活动系数：低 `1.0`、中 `1.2`、高 `1.4`
+- **包装袋成分反算（AAFCO）**：`NFE = max(0, 100 - 蛋白 - 脂肪 - 灰分 - 纤维 - 水分)`，`kcal/100g = 3.5 × 蛋白 + 8.5 × 脂肪 + 3.5 × NFE`，`kcal/kg = kcal/100g × 10`
+- **稳妥减重速率**：固定每周 `0.5–1.0%`（按 `7,700 kcal/kg` 换算每日热量缺口）；第 1 周以起始体重为参考，第 2 周起以上一计划周的称重均值为参考
 
-营养系数、生命因子、减重速率等**禁止在组件内硬编码**，统一从 `src/config/nutrition.ts` 读取；计算逻辑在 `src/lib/`（如 `calculator.ts`、`feeding.ts`、`weightLog.ts`）。
+## 下载使用
 
-## 快速开始
+前往 [GitHub Releases](https://github.com/EvilIrving/pet-calorie/releases/latest) 获取 macOS、Windows 与 Linux 最新安装包，或打开 [Pet Calorie 官网](https://evilirving.github.io/pet-calorie/) 查看功能介绍与隐私说明。
 
-```bash
-pnpm install
-pnpm dev      # 本地开发（默认 http://localhost:5173）
-pnpm build    # tsc + 生产构建
-pnpm preview  # 预览构建产物
-```
+## 从源码构建
 
-## 常用脚本
-
-| 命令 | 说明 |
-|------|------|
-| `pnpm dev` | Vite 开发服务器 |
-| `pnpm build` | `tsc -b` 类型检查 + `vite build` |
-| `pnpm preview` | 预览 `dist/` |
-| `pnpm test` | 运行 Vitest（单次） |
-| `pnpm test:watch` | Vitest 监听模式 |
-| `pnpm lint` | Biome 检查 |
-| `pnpm lint:fix` | Biome 检查并自动修复 |
-| `pnpm format` | Biome 格式化 |
-
-## 目录结构
-
-```
-react-cat/
-├── docs/
-│   ├── SPEC.md              # 产品、UX、计算口径（实现以本文件为准）
-│   └── demo-stepper.html    # 步进器 / 滚轮交互参考
-├── public/
-├── src/
-│   ├── config/              # 营养系数等配置（nutrition.ts）
-│   ├── db/                  # Dexie schema 与数据库访问
-│   ├── stores/              # Zustand 全局状态
-│   ├── lib/                 # 纯函数业务逻辑 + Vitest 测试
-│   ├── components/          # 可复用 UI（Stepper、WheelPicker 等）
-│   └── pages/               # 页面级容器（CalcTab、DietTab 等）
-├── AGENTS.md                # AI / 贡献者组件与编码约定
-└── CLAUDE.md                # 同 AGENTS.md，供 Claude 使用
-```
-
-## 计算逻辑摘要
-
-完整公式、科学依据与产品口径见 [`docs/SPEC.md`「计算逻辑」](docs/SPEC.md#计算逻辑配置化)。
-
-- **RER**：`70 × 体重kg^0.75`（猫狗通用）
-- **MER**：`RER × 生命因子 × 活动系数`（日常喂食用当前体重）
-- **成分反算**：AAFCO 修正 Atwater，`NFE = 100 - 蛋白 - 脂肪 - 纤维 - 水分 - 灰分`
-- **减重**：固定 0.5–1%/周目标体重区间；热量目标 = `MER - ((参考体重 - 本周目标体重) × 7700 / 7)`
-
-## 部署
-
-线上地址：**[https://evilirving.github.io/pet-calorie/](https://evilirving.github.io/pet-calorie/)**
-
-推送到 `main` 分支会触发 [GitHub Actions 工作流](.github/workflows/deploy-pages.yml)，执行 `pnpm build` 并将 `dist` 发布到 GitHub Pages。请在仓库 **Settings → Pages** 中将 **Source** 设为 **GitHub Actions**（若尚未启用，需一次性配置）。
-
-## 参与开发
-
-1. **规格优先**：涉及界面、交互、计算规则或数据模型的变更，须先更新 `docs/SPEC.md`，再改代码。
-2. **组件规范**：函数组件 + Hooks、TypeScript 严格模式、Tailwind 工具类、数字输入使用项目内 `<Stepper>` / `<WheelPicker>`，详见 [`AGENTS.md`](AGENTS.md)。
-3. **验证**：提交前建议执行：
-
-```bash
-pnpm exec tsc -b
-pnpm lint
-pnpm test
-```
-
-## 相关文档
-
-- [`docs/SPEC.md`](docs/SPEC.md) — 信息架构、UX、计算逻辑、技术选型
-- [`AGENTS.md`](AGENTS.md) — 组件编写与仓库约束
-- [`LICENSE`](LICENSE) — MIT 许可证
+如需了解目录结构、编译命令、命令行用法与完整营养学文献，请参阅 [`ARCHITECTURE.md`](ARCHITECTURE.md) 与 [`docs/SPEC.md`](docs/SPEC.md)。本项目基于 [MIT 协议](LICENSE)开源。
