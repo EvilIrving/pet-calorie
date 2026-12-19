@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Calorie — Daily Feeding Grams and Gentle Weight-Loss Plans for Cats and Dogs</title>
+  <meta name="description" content="Offline-first feeding calculator and steady weight-loss planner for cats and dogs on macOS, Windows, Linux, and the web. Private on-device storage with no account.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pet Calorie — Daily Feeding Grams and Gentle Weight-Loss Plans for Cats and Dogs">
+  <meta property="og:description" content="Calculate daily dry, wet, or mixed feeding grams from food bag nutrition labels and follow a steady 0.5–1.0% weekly weight-loss plan with printable A4 fridge charts.">
+  <meta property="og:url" content="https://evilirving.github.io/pet-calorie/">
+  <meta property="og:image" content="https://evilirving.github.io/pet-calorie/assets/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pet Calorie — Cat and Dog Feeding Planner">
+  <meta name="twitter:description" content="Offline-first daily feeding calculator, food label calorie estimator, and gentle weight-loss tracker for cats and dogs.">
+  <meta name="twitter:image" content="https://evilirving.github.io/pet-calorie/assets/banner.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pet Calorie",
+    "description": "Offline-first daily feeding calculator and gentle weight-loss planner for cats and dogs with multi-pet profiles, food bag label calorie calculation, printable A4 fridge plans, and daily weigh-in charts.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "macOS, Windows, Linux, Web",
+    "url": "https://evilirving.github.io/pet-calorie/",
+    "downloadUrl": "https://github.com/EvilIrving/pet-calorie/releases/latest",
+    "image": "https://evilirving.github.io/pet-calorie/assets/banner.png",
+    "license": "https://github.com/EvilIrving/pet-calorie/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.png" alt="Pet Calorie icon" width="34" height="34">
+        <span>Pet Calorie</span>
+      </a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">
+            <span data-i18n="en">Features</span>
+            <span data-i18n="zh">功能</span>
+          </a>
+          <a href="#formulas">
+            <span data-i18n="en">Formulas</span>
+            <span data-i18n="zh">计算口径</span>
+          </a>
+          <a href="#download">
+            <span data-i18n="en">Download</span>
+            <span data-i18n="zh">下载</span>
+          </a>
+          <a href="privacy.html">
+            <span data-i18n="en">Privacy</span>
+            <span data-i18n="zh">隐私说明</span>
+          </a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">简体中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="en">Offline-first for cats and dogs</span>
+            <span data-i18n="zh">猫狗本地离线喂养与体重规划</span>
+          </div>
+          <h1>
+            <span data-i18n="en">Know how many grams to feed today, and lose weight at a steady pace</span>
+            <span data-i18n="zh">算清每天该喂多少克，稳步管理猫狗体重</span>
+          </h1>
+          <p class="hero-lead">
+            <span data-i18n="en">Pet Calorie turns food bag nutrition labels into clear daily dry, wet, or mixed portions, pairs them with a gentle 0.5–1.0% weekly weight-loss plan, and keeps every record privately on your device on macOS, Windows, Linux, and the web.</span>
+            <span data-i18n="zh">把包装袋上的营养成分换成每天的干粮、湿粮或混合喂食克数，配合每周 0.5–1.0% 的稳妥减重节奏与体重曲线，在 macOS、Windows、Linux 和网页上本地离线运行，全部记录只留在你的设备里。</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/EvilIrving/pet-calorie/releases/latest">
+              <span data-i18n="en">Download Latest Release</span>
+              <span data-i18n="zh">下载最新版</span>
+            </a>
+            <a class="btn btn-secondary" href="#formulas">
+              <span data-i18n="en">Inspect Formulas</span>
+              <span data-i18n="zh">查看计算口径</span>
+            </a>
+          </div>
+          <ul class="meta-pills">
+            <li>macOS · Windows · Linux · Web</li>
+            <li>
+              <span data-i18n="en">English &amp; 简体中文</span>
+              <span data-i18n="zh">中英双语</span>
+            </li>
+            <li>
+              <span data-i18n="en">Light &amp; Dark Themes</span>
+              <span data-i18n="zh">浅色与深色主题</span>
+            </li>
+            <li>
+              <span data-i18n="en">No Account Required</span>
+              <span data-i18n="zh">无需账号</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img src="assets/banner.png" alt="Pet Calorie application overview banner" width="1280" height="640">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>
+            <span data-i18n="en">Four clear tools for daily feeding</span>
+            <span data-i18n="zh">四个模块覆盖日常喂养与减重</span>
+          </h2>
+          <p>
+            <span data-i18n="en">Everything needed to move from a pet's body condition and food bag to a practical kitchen routine.</span>
+            <span data-i18n="zh">从体况评估、拆袋算热量，到贴在冰箱上的喂食表和每日称重趋势，按家庭喂养习惯组织在一起。</span>
+          </p>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-head">
+              <span class="module-badge" aria-hidden="true">01</span>
+              <h3>
+                <span data-i18n="en">Pet Profile</span>
+                <span data-i18n="zh">宠物档案</span>
+              </h3>
+            </div>
+            <p>
+              <span data-i18n="en">Keep separate profiles for every cat and dog in the household, with live daily energy estimates as you adjust details.</span>
+              <span data-i18n="zh">在同一个应用里管理家里多只猫和狗，各自的常用粮、喂食记录和称重历史分开保存。</span>
+            </p>
+            <ul class="module-points">
+              <li>
+                <span data-i18n="en">Current weight and target weight with kg / lb switching</span>
+                <span data-i18n="zh">当前体重与目标体重，支持 kg / lb 单位切换</span>
+              </li>
+              <li>
+                <span data-i18n="en">Life stage, neuter status, and daily activity level</span>
+                <span data-i18n="zh">生命阶段、绝育状态与日常活动量设置</span>
+              </li>
+              <li>
+                <span data-i18n="en">1–9 Body Condition Score (BCS) with plain condition notes</span>
+                <span data-i18n="zh">1–9 分 BCS 体况评估与对应的体况提示</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="module-card">
+            <div class="module-head">
+              <span class="module-badge" aria-hidden="true">02</span>
+              <h3>
+                <span data-i18n="en">Calorie Calculator</span>
+                <span data-i18n="zh">热量计算</span>
+              </h3>
+            </div>
+            <p>
+              <span data-i18n="en">Turn daily calories into exact grams for dry food, wet food, or a custom dry-and-wet ratio.</span>
+              <span data-i18n="zh">支持纯干粮、纯湿粮和干湿混合三种喂法，直接给出每天对应的克数。</span>
+            </p>
+            <ul class="module-points">
+              <li>
+                <span data-i18n="en">Enter kcal/kg directly when printed on the package</span>
+                <span data-i18n="zh">包装上标了 kcal/kg 可直接填写</span>
+              </li>
+              <li>
+                <span data-i18n="en">Calculate from bag nutrition labels (protein, fat, ash, fiber, moisture)</span>
+                <span data-i18n="zh">没标热量时，填粗蛋白、粗脂肪、灰分、纤维和水分即可反算</span>
+              </li>
+              <li>
+                <span data-i18n="en">Save favorite dry and wet foods for each pet</span>
+                <span data-i18n="zh">按每只宠物收藏常用干粮与湿粮，换粮时随时调出</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="module-card accent-amber">
+            <div class="module-head">
+              <span class="module-badge" aria-hidden="true">03</span>
+              <h3>
+                <span data-i18n="en">Diet Plan</span>
+                <span data-i18n="zh">减重计划</span>
+              </h3>
+            </div>
+            <p>
+              <span data-i18n="en">Build a steady 0.5–1.0% weekly weight-loss schedule once a pet has an overweight BCS (6–9) and food density configured.</span>
+              <span data-i18n="zh">当宠物 BCS 处于 6–9 分且配好主粮热量密度后，开启每周 0.5–1.0% 的稳妥减重计划。</span>
+            </p>
+            <ul class="module-points">
+              <li>
+                <span data-i18n="en">Weekly target weight band, daily calorie range, and dry/wet gram portions</span>
+                <span data-i18n="zh">按周给出目标体重区间、每日热量区间和干湿粮建议克数</span>
+              </li>
+              <li>
+                <span data-i18n="en">Daily feeding check-in comparing actual grams against the daily target</span>
+                <span data-i18n="zh">每日记录实际喂食克数，实时核对当天热量差值</span>
+              </li>
+              <li>
+                <span data-i18n="en">Export a printable A4 fridge chart or Markdown summary</span>
+                <span data-i18n="zh">导出 A4 纵向打印版冰箱表或 Markdown 计划文档</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="module-card">
+            <div class="module-head">
+              <span class="module-badge" aria-hidden="true">04</span>
+              <h3>
+                <span data-i18n="en">Weight Log</span>
+                <span data-i18n="zh">体重记录</span>
+              </h3>
+            </div>
+            <p>
+              <span data-i18n="en">Record weigh-ins and watch the real trend against your weekly reference line and target weight.</span>
+              <span data-i18n="zh">记录每次称重，把真实体重变化、每周参考线和目标线画在同一张平滑曲线图里。</span>
+            </p>
+            <ul class="module-points">
+              <li>
+                <span data-i18n="en">Smooth trend chart with actual weight, 0.5%/week reference line, and ideal line</span>
+                <span data-i18n="zh">平滑曲线展示实测体重、每周 0.5% 参考上限和目标体重线</span>
+              </li>
+              <li>
+                <span data-i18n="en">One entry per day; saving again for the same date updates cleanly</span>
+                <span data-i18n="zh">每天保留一条记录，同日重新录入自动更新</span>
+              </li>
+              <li>
+                <span data-i18n="en">Edit past weigh-ins or remove entries with confirmation</span>
+                <span data-i18n="zh">历史记录随时修改，删除前有二次确认防止误删</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formulas">
+      <div class="container">
+        <div class="section-header">
+          <h2>
+            <span data-i18n="en">Transparent veterinary formulas</span>
+            <span data-i18n="zh">公开透明的计算口径</span>
+          </h2>
+          <p>
+            <span data-i18n="en">Every calorie estimate follows standard veterinary nutrition equations from PNA, AAHA, AAFCO, APOP, and WSAVA so you and your veterinarian can verify every number.</span>
+            <span data-i18n="zh">所有热量与减重估算基于 PNA、AAHA、AAFCO、APOP 与 WSAVA 公开营养口径，方便你和兽医逐项核对。</span>
+          </p>
+        </div>
+
+        <div class="formula-panel">
+          <div class="formula-grid">
+            <div class="formula-item">
+              <h3>
+                <span data-i18n="en">Resting Energy Requirement (RER)</span>
+                <span data-i18n="zh">静息能量需求（RER）</span>
+              </h3>
+              <code class="formula-code">RER = 70 × weight (kg)^0.75</code>
+              <p>
+                <span data-i18n="en">Used for both cats and dogs as the baseline daily energy need at rest.</span>
+                <span data-i18n="zh">猫狗通用的基础静息消耗公式，用作维持热量的计算起点。</span>
+              </p>
+            </div>
+
+            <div class="formula-item">
+              <h3>
+                <span data-i18n="en">Maintenance Energy Requirement (MER)</span>
+                <span data-i18n="zh">每日维持能量（MER）</span>
+              </h3>
+              <code class="formula-code">MER = RER × life factor × activity multiplier</code>
+              <p>
+                <span data-i18n="en">Cats: kitten 2.0, neutered adult 1.2, intact adult 1.4, senior 1.1. Dogs: puppy 2.0, neutered adult 1.6, intact adult 1.8, senior 1.4. Activity: low 1.0, moderate 1.2, high 1.4.</span>
+                <span data-i18n="zh">猫：幼猫 2.0、成年已绝育 1.2、成年未绝育 1.4、老年 1.1。狗：幼犬 2.0、成年已绝育 1.6、成年未绝育 1.8、老年 1.4。活动系数：低 1.0、中 1.2、高 1.4。</span>
+              </p>
+            </div>
+
+            <div class="formula-item">
+              <h3>
+                <span data-i18n="en">Food Bag Label Reverse-Calculation (AAFCO)</span>
+                <span data-i18n="zh">包装袋成分反算（AAFCO）</span>
+              </h3>
+              <code class="formula-code">NFE = max(0, 100 - protein - fat - ash - fiber - moisture)<br>kcal/100g = 3.5 × protein + 8.5 × fat + 3.5 × NFE<br>kcal/kg = kcal/100g × 10</code>
+              <p>
+                <span data-i18n="en">Estimates metabolizable energy directly from the guaranteed analysis printed on dry or wet food bags.</span>
+                <span data-i18n="zh">使用宠物食品修正 Atwater 系数，根据包装袋上的成分分析表换算出每千克代谢能。</span>
+              </p>
+            </div>
+
+            <div class="formula-item">
+              <h3>
+                <span data-i18n="en">Gentle Weight-Loss Rate (0.5–1.0% / week)</span>
+                <span data-i18n="zh">稳妥减重速率（每周 0.5–1.0%）</span>
+              </h3>
+              <code class="formula-code">daily deficit = (reference weight - weekly target) × 7,700 / 7<br>daily target kcal = MER - daily deficit</code>
+              <p>
+                <span data-i18n="en">Week 1 references starting weight; Week 2 onward references the previous plan week's average weigh-in so portions adapt to real progress.</span>
+                <span data-i18n="zh">第 1 周以起始体重为参考，第 2 周起以上一计划周的平均称重为参考，每日建议克数按区间上限取值以避免过度限热。</span>
+              </p>
+            </div>
+          </div>
+
+          <aside class="care-notice" aria-label="Veterinary care notice">
+            <h3>
+              <span data-i18n="en">Veterinary care notice</span>
+              <span data-i18n="zh">家庭使用范围与兽医指导</span>
+            </h3>
+            <p>
+              <span data-i18n="en">Pet Calorie is designed for home feeding estimates and weight tracking and is not a substitute for veterinary diagnosis or care. For pets with a Body Condition Score of 7 to 9, existing medical conditions, kittens or puppies, pregnant or nursing pets, sudden appetite loss, or strict calorie restriction, follow a veterinarian's plan.</span>
+              <span data-i18n="zh">Pet Calorie 用于家庭喂食估算与体重记录，不能替代兽医诊断和治疗。如果宠物处于 BCS 7–9 分、已有基础疾病、幼龄、妊娠或哺乳期、出现明显厌食，或需要严格限热，由兽医制定并跟进方案。</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header">
+          <h2>
+            <span data-i18n="en">Download Pet Calorie</span>
+            <span data-i18n="zh">下载 Pet Calorie</span>
+          </h2>
+          <p>
+            <span data-i18n="en">Free, open-source desktop builds for macOS, Windows, and Linux, plus a browser version.</span>
+            <span data-i18n="zh">免费开源，提供 macOS、Windows、Linux 桌面端安装包，也支持在网页中使用。</span>
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div>
+              <h3>macOS</h3>
+              <p>
+                <span data-i18n="en">Apple Silicon and Intel builds available on GitHub Releases.</span>
+                <span data-i18n="zh">支持 Apple Silicon 与 Intel 芯片 Mac。</span>
+              </p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/EvilIrving/pet-calorie/releases/latest">
+              <span data-i18n="en">Download for macOS</span>
+              <span data-i18n="zh">下载 macOS 版</span>
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <h3>Windows</h3>
+              <p>
+                <span data-i18n="en">64-bit desktop package with offline local data storage.</span>
+                <span data-i18n="zh">64 位桌面端安装包，数据全部保存在本机。</span>
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/EvilIrving/pet-calorie/releases/latest">
+              <span data-i18n="en">Download for Windows</span>
+              <span data-i18n="zh">下载 Windows 版</span>
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <h3>Linux</h3>
+              <p>
+                <span data-i18n="en">64-bit desktop archive ready to unpack and run locally.</span>
+                <span data-i18n="zh">64 位桌面端压缩包，解压即可离线运行。</span>
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/EvilIrving/pet-calorie/releases/latest">
+              <span data-i18n="en">Download for Linux</span>
+              <span data-i18n="zh">下载 Linux 版</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="everyday-strip">
+          <p>
+            <span data-i18n="en"><strong>Local and private by design.</strong> Switch between English and Simplified Chinese, kg and lb, and Light or Dark themes at any time. No sign-in, no cloud sync, and no tracking.</span>
+            <span data-i18n="zh"><strong>本地私密保存。</strong>支持中英双语、kg / lb 体重单位和浅色/深色主题随时切换。无需登录，不上传云端，不含任何统计追踪。</span>
+          </p>
+          <a class="btn btn-secondary" href="privacy.html">
+            <span data-i18n="en">Read Privacy Policy</span>
+            <span data-i18n="zh">阅读隐私说明</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>
+        <span data-i18n="en">Pet Calorie — MIT Licensed open-source pet feeding planner</span>
+        <span data-i18n="zh">Pet Calorie — 基于 MIT 协议开源的宠物喂养与体重管理工具</span>
+      </span>
+      <div class="footer-links">
+        <a href="privacy.html">
+          <span data-i18n="en">Privacy</span>
+          <span data-i18n="zh">隐私说明</span>
+        </a>
+        <a href="https://github.com/EvilIrving/pet-calorie/releases/latest">
+          <span data-i18n="en">Releases</span>
+          <span data-i18n="zh">版本下载</span>
+        </a>
+        <a href="https://github.com/EvilIrving/pet-calorie">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var titles = {
+        en: "Pet Calorie — Daily Feeding Grams and Gentle Weight-Loss Plans for Cats and Dogs",
+        zh: "Pet Calorie — 猫狗每日喂食克数与稳妥减重计划"
+      };
+      var descriptions = {
+        en: "Offline-first feeding calculator and steady weight-loss planner for cats and dogs on macOS, Windows, Linux, and the web. Private on-device storage with no account.",
+        zh: "面向猫狗家庭喂养与稳妥减重的本地离线工具，支持 macOS、Windows、Linux 与网页，数据保存在本机且无需账号。"
+      };
+
+      function applyLang(lang) {
+        var resolved = lang === "zh" ? "zh" : "en";
+        document.documentElement.setAttribute("data-lang", resolved);
+        document.documentElement.setAttribute("lang", resolved === "zh" ? "zh-CN" : "en");
+        document.title = titles[resolved];
+        var meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute("content", descriptions[resolved]);
+        var buttons = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === resolved ? "true" : "false");
+        }
+        try {
+          localStorage.setItem("pet-calorie-lang", resolved);
+        } catch (e) {}
+      }
+
+      var saved = null;
+      try {
+        saved = localStorage.getItem("pet-calorie-lang");
+      } catch (e) {}
+      if (!saved) {
+        saved = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+      }
+      applyLang(saved);
+
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-set-lang"));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

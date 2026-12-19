@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: nsgo-dev/setup-nsgo@v1
+        with:
+          version: go.mod
+          fetch: macos_arm64,macos_x64,windows_x64,linux_x64,web
+
+      - name: Verify tests
+        run: |
+          GOWORK=off go test -race ./...
+          GOWORK=off nsgo check
+          GOWORK=off nsgo test ./...
+
+      - name: Build release bundles
+        run: |
+          GOWORK=off nsgo build -release -target macos_arm64 -skip-installers macos
+          GOWORK=off nsgo build -release -target macos_x64 -skip-installers macos
+          GOWORK=off nsgo build -release -target windows_x64
+          GOWORK=off nsgo build -release -target linux_x64
+          GOWORK=off nsgo build -release -target web
+
+      - name: Package artifacts
+        run: |
+          mkdir -p release-assets
+          cd dist
+          for entry in *; do
+            if [ -d "$entry" ]; then
+              tar -czf "../release-assets/${entry}.tar.gz" "$entry"
+            else
+              cp "$entry" "../release-assets/"
+            fi
+          done
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

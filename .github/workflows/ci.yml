@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: nsgo-dev/setup-nsgo@v1
+        with:
+          version: go.mod
+
+      - name: Go race tests
+        run: GOWORK=off go test -race ./...
+
+      - name: NSGo cross-target check
+        run: GOWORK=off nsgo check
+
+      - name: NSGo headless & contract tests
+        run: GOWORK=off nsgo test ./...
