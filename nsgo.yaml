@@ -1,0 +1,10 @@
+name: Pet Calorie
+id: me.evilirving.petcalorie
+version: 2.0.0
+
+icon:
+  png: assets/Icon.png
+
+build:
+  output: dist
+  targets: [macos_arm64, macos_x64, windows_x64, linux_x64, web]

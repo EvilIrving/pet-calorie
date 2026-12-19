@@ -1,56 +1,46 @@
-# Dependencies
-node_modules/
-
-# Build
+# NSGo build outputs, caches & installers
 dist/
-dist-ssr/
-build/
-*.local
+.nsgo/
+*.app
+*.app/
+*.dmg
+*.exe
+*.exe~
+*.msi
+*.deb
+*.AppImage
+*.pkg.tar.gz
+*.zip
 
-# Vite
-.vite/
+# Go build, test & coverage artifacts
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+coverage.html
 
-# Environment & secrets
+# Secrets, local env & signing credentials
 .env
 .env.*
 !.env.example
+*.local
+*.p12
+*.pfx
+*.pem
+*.key
+AuthKey*
+/apple secret/
 
-# Logs
+# Logs, web tool caches, IDE & OS files
 logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Test & coverage
-coverage/
-
-# TypeScript
-*.tsbuildinfo
-
-# Biome / ESLint cache (if used)
-.biome/
-
-# Editor
+.wrangler/
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
 .idea/
-*.swp
-*.swo
-*~
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Debug
-*.pem
-
-# Optional: PWA / service worker build artifacts
-dev-dist/
-
-# Optional: deploy / preview
-.vercel/
-.netlify/
+*.swp
+*.swo
